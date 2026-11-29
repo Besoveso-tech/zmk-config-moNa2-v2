@@ -50,10 +50,10 @@ layers:
   - F3
   - F4
   - ^
-  - '@'
+  - (
+  - )
   - <
   - '>'
-  - _
   - {t: ▽, type: trans}
   - F5
   - F6
@@ -64,7 +64,7 @@ layers:
   - '!'
   - '?'
   - '~'
-  - ':'
+  - _
   - {t: ▽, type: trans}
   - F8
   - F9
@@ -92,22 +92,22 @@ layers:
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
-  - '*'
   - '7'
   - '8'
   - '9'
   - +
+  - '*'
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - '['
   - ']'
   - {t: ▽, type: trans}
   - (
-  - /
   - '4'
   - '5'
   - '6'
   - '-'
+  - /
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
@@ -115,10 +115,10 @@ layers:
   - Gui++
   - Alt+ENTER
   - )
-  - .
   - '1'
   - '2'
   - '3'
+  - {t: ▽, type: trans}
   - '='
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
@@ -126,7 +126,7 @@ layers:
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {type: held}
-  - {t: ▽, type: trans}
+  - .
   - '0'
   - BACKSPACE
   shortacut:
