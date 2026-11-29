@@ -165,10 +165,10 @@
 
         MOUSE {
             bindings = <
-&trans  &trans    &trans    &trans    &trans                      &trans  &trans    &trans    &trans    &trans
-&trans  &mkp MB3  &mkp MB2  &mkp MB1  &trans              &trans  &trans  &mkp MB1  &trans    &mkp MB2  &mkp MB3
-&trans  &trans    &trans    &trans    &trans  &mkp MB1    &trans  &trans  &trans    &mkp MB4  &mkp MB5  &trans
-&trans  &trans    &trans    &trans    &trans  &trans      &trans  &trans                                &kt RS(RG(RIGHT_GUI))
+&trans  &trans    &trans    &trans    &trans                             &trans     &trans    &trans    &trans    &trans
+&trans  &mkp MB3  &mkp MB2  &mkp MB1  &trans              &trans         &trans     &mkp MB1  &trans    &mkp MB2  &mkp MB3
+&trans  &trans    &trans    &trans    &trans  &mkp MB1    &trans         &trans     &trans    &mkp MB4  &mkp MB5  &trans
+&trans  &trans    &trans    &trans    &trans  &trans      &kp BACKSPACE  &kp ENTER                                &kt RS(RG(RIGHT_GUI))
             >;
 
             sensor-bindings = <&scroll_up_down>;
