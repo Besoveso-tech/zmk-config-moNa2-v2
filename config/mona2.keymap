@@ -74,7 +74,7 @@
             key-positions = <26 40>;
         };
 
-        scroll2 {
+        scroll3 {
             bindings = <&mo 3>;
             key-positions = <30 31>;
         };
