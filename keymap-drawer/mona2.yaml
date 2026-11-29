@@ -279,3 +279,5 @@ combos:
   k: {t: LEFT COMMAND, h: shortacut}
 - p: [26, 40]
   k: '&mkp MB3'
+- p: [30, 31]
+  k: shortacut

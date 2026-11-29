@@ -389,6 +389,11 @@ path.combo {
 <tspan x="392" dy="-0.6em">&amp;mkp</tspan><tspan x="392" dy="1.2em">MB3</tspan>
 </text>
 </g>
+<g class="combo combopos-10">
+<rect rx="6" ry="6" x="602" y="127" width="28" height="26" class="combo"/>
+<a href="#shortacut">
+<text x="616" y="140" class="combo tap layer-activator"><tspan style="font-size: 78%">shortacut</tspan></text>
+</a></g>
 </g>
 </g>
 <g transform="translate(30, 280)" class="layer-symbol">
@@ -627,6 +632,11 @@ path.combo {
 <tspan x="392" dy="-0.6em">&amp;mkp</tspan><tspan x="392" dy="1.2em">MB3</tspan>
 </text>
 </g>
+<g class="combo combopos-10">
+<rect rx="6" ry="6" x="602" y="127" width="28" height="26" class="combo"/>
+<a href="#shortacut">
+<text x="616" y="140" class="combo tap layer-activator"><tspan style="font-size: 78%">shortacut</tspan></text>
+</a></g>
 </g>
 </g>
 <g transform="translate(30, 560)" class="layer-number">
@@ -869,6 +879,11 @@ path.combo {
 <tspan x="392" dy="-0.6em">&amp;mkp</tspan><tspan x="392" dy="1.2em">MB3</tspan>
 </text>
 </g>
+<g class="combo combopos-10">
+<rect rx="6" ry="6" x="602" y="127" width="28" height="26" class="combo"/>
+<a href="#shortacut">
+<text x="616" y="140" class="combo tap layer-activator"><tspan style="font-size: 78%">shortacut</tspan></text>
+</a></g>
 </g>
 </g>
 <g transform="translate(30, 840)" class="layer-shortacut">
@@ -1145,6 +1160,11 @@ path.combo {
 <tspan x="392" dy="-0.6em">&amp;mkp</tspan><tspan x="392" dy="1.2em">MB3</tspan>
 </text>
 </g>
+<g class="combo combopos-10">
+<rect rx="6" ry="6" x="602" y="127" width="28" height="26" class="combo"/>
+<a href="#shortacut">
+<text x="616" y="140" class="combo tap layer-activator"><tspan style="font-size: 78%">shortacut</tspan></text>
+</a></g>
 </g>
 </g>
 <g transform="translate(30, 1120)" class="layer-5">
@@ -1393,6 +1413,11 @@ path.combo {
 <tspan x="392" dy="-0.6em">&amp;mkp</tspan><tspan x="392" dy="1.2em">MB3</tspan>
 </text>
 </g>
+<g class="combo combopos-10">
+<rect rx="6" ry="6" x="602" y="127" width="28" height="26" class="combo"/>
+<a href="#shortacut">
+<text x="616" y="140" class="combo tap layer-activator"><tspan style="font-size: 78%">shortacut</tspan></text>
+</a></g>
 </g>
 </g>
 <g transform="translate(30, 1400)" class="layer-6">
@@ -1631,6 +1656,11 @@ path.combo {
 <tspan x="392" dy="-0.6em">&amp;mkp</tspan><tspan x="392" dy="1.2em">MB3</tspan>
 </text>
 </g>
+<g class="combo combopos-10">
+<rect rx="6" ry="6" x="602" y="127" width="28" height="26" class="combo"/>
+<a href="#shortacut">
+<text x="616" y="140" class="combo tap layer-activator"><tspan style="font-size: 78%">shortacut</tspan></text>
+</a></g>
 </g>
 </g>
 </svg>
