@@ -261,14 +261,8 @@ layers:
 combos:
 - p: [39, 38]
   k: DEL
-- p: [11, 12]
-  k: TAB
 - p: [19, 20]
   k: BACKSPACE
-- p: [17, 18]
-  k: '&mkp MB1'
-- p: [18, 19]
-  k: '&mkp MB2'
 - p: [33, 34]
   k: LEFT ALT
 - p: [0, 1, 2]
