@@ -135,7 +135,7 @@ layers:
   - {t: ▽, type: trans}
   - Ctl+Gui+LEFT ARROW
   - Ctl+Gui+RIGHT ARROW
-  - {t: ▽, type: trans}
+  - Gui+UP ARROW
   - HOME
   - UP ARROW
   - END
