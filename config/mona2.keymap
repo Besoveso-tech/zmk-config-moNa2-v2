@@ -29,24 +29,9 @@
             key-positions = <39 38>;
         };
 
-        tab {
-            bindings = <&kp TAB>;
-            key-positions = <11 12>;
-        };
-
         backspacecombo {
             bindings = <&kp BACKSPACE>;
             key-positions = <19 20>;
-        };
-
-        click-right {
-            bindings = <&mkp MB1>;
-            key-positions = <17 18>;
-        };
-
-        click-left {
-            bindings = <&mkp MB2>;
-            key-positions = <18 19>;
         };
 
         alt {
