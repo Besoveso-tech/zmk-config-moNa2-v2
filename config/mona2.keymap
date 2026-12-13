@@ -29,11 +29,6 @@
             key-positions = <39 38>;
         };
 
-        backspacecombo {
-            bindings = <&kp BACKSPACE>;
-            key-positions = <19 20>;
-        };
-
         alt {
             bindings = <&kp LEFT_ALT>;
             key-positions = <33 34>;
@@ -44,16 +39,6 @@
             key-positions = <0 1 2>;
         };
 
-        scroll {
-            bindings = <&lt 3 LEFT_COMMAND>;
-            key-positions = <18 19 17>;
-        };
-
-        scroll2 {
-            bindings = <&lt 3 LEFT_COMMAND>;
-            key-positions = <18 19 20>;
-        };
-
         mb3 {
             bindings = <&mkp MB3>;
             key-positions = <26 40>;
@@ -62,6 +47,41 @@
         scroll3 {
             bindings = <&mo 3>;
             key-positions = <30 31>;
+        };
+
+        // ---- Conductor に合わせたトラボ系コンボ ----
+        gesture {
+            bindings = <&mo 6>;
+            key-positions = <7 8>;            // I+O
+            require-prior-idle-ms = <150>;
+        };
+
+        tab_nav {
+            bindings = <&mo 7>;
+            key-positions = <17 18>;          // J+K
+            require-prior-idle-ms = <150>;
+        };
+
+        scroll {
+            bindings = <&mo 8>;
+            key-positions = <18 19>;          // K+L
+            require-prior-idle-ms = <150>;
+        };
+
+        zoom {
+            bindings = <&mo 9>;
+            key-positions = <18 19 20>;       // K+L+-
+            require-prior-idle-ms = <150>;
+        };
+
+        right_click {
+            bindings = <&mkp MB2>;
+            key-positions = <19 20>;          // L+-
+        };
+
+        middle_click {
+            bindings = <&mkp MB3>;
+            key-positions = <18 20>;          // K+-
         };
     };
 
@@ -165,6 +185,50 @@
 &trans  &trans  &trans  &trans  &trans            &trans       &trans        &kp LC(LS(TAB))  &trans        &kp LC(TAB)   &trans
 &trans  &trans  &trans  &trans  &trans  &trans    &bootloader  &trans        &trans           &trans        &trans        &bt BT_CLR
 &trans  &trans  &trans  &trans  &trans  &trans    &trans       &trans                                                     &bt BT_CLR_ALL
+            >;
+
+            sensor-bindings = <&scroll_up_down>;
+        };
+
+        gesture {
+            bindings = <
+&trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+            >;
+
+            sensor-bindings = <&scroll_up_down>;
+        };
+
+        tab_nav {
+            bindings = <
+&trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+            >;
+
+            sensor-bindings = <&scroll_up_down>;
+        };
+
+        scroll {
+            bindings = <
+&trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+            >;
+
+            sensor-bindings = <&scroll_up_down>;
+        };
+
+        zoom {
+            bindings = <
+&trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
             >;
 
             sensor-bindings = <&scroll_up_down>;
