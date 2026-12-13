@@ -114,13 +114,23 @@
     device = <&trackball_central>;
 
     scroller {
-        layers = <3 SCROLL_LAYER>;                          // 既存のスクロール設定を K+L でも使う
+        layers = <3>;                                       // 右親指長押し（shortacut）のスクロール：今までどおり
         input-processors = 
             // <&zip_xy_transform INPUT_TRANSFORM_XY_SWAP>,        //X軸とY軸の入れ替え
             <&zip_xy_transform INPUT_TRANSFORM_X_INVERT>,       //X軸反転
             <&zip_xy_to_scroll_mapper>,                         //スクロールモードに変更
             <&zip_scroll_transform INPUT_TRANSFORM_X_INVERT>,   //スクロールのX軸反転
-            <&zip_scroll_scaler 1 5>;                           //スクロール量を1/4倍
+            <&zip_scroll_scaler 1 5>;                           //スクロール量を1/5倍
+    };
+
+    // ---- K+L のスクロール：上と同じ設定で、速さだけ 0.8 倍 ----
+    scroller_kl {
+        layers = <SCROLL_LAYER>;
+        input-processors = 
+            <&zip_xy_transform INPUT_TRANSFORM_X_INVERT>,       //X軸反転
+            <&zip_xy_to_scroll_mapper>,                         //スクロールモードに変更
+            <&zip_scroll_transform INPUT_TRANSFORM_X_INVERT>,   //スクロールのX軸反転
+            <&zip_scroll_scaler 4 25>;                          //1/5 × 0.8 = 4/25 倍
     };
 
     // ---- ジェスチャー（I+O）----
