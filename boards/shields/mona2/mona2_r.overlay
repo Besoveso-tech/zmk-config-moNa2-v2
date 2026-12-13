@@ -1,6 +1,51 @@
 #include "mona2.dtsi"
 #include <input/processors.dtsi>
 #include <zephyr/dt-bindings/input/input-event-codes.h>
+#include <behaviors.dtsi>
+#include <dt-bindings/zmk/keys.h>
+
+// コンボで入るレイヤー番号（keymap の 7〜10 番目のレイヤー）
+// ※ Keymap Editor でレイヤーの順番を入れ替えたり、途中にレイヤーを挿入したりすると番号がずれるので注意
+#define GESTURE_LAYER 6   // I+O
+#define TAB_LAYER     7   // J+K
+#define SCROLL_LAYER  8   // K+L
+#define ZOOM_LAYER    9   // K+L+-
+
+/ {
+    // I+O ＋ボール → ジェスチャー（Conductor と同じ割り当て）
+    zip_gesture_keys: zip_gesture_keys {
+        compatible = "zmk,input-processor-keybind";
+        #input-processor-cells = <0>;
+        mode = <1>;                                   // 4方向判定
+        // 右, 左, 下, 上 の順
+        bindings = <&kp LC(RIGHT)>, <&kp LC(LEFT)>, <&kp LC(UP)>, <&kp LC(UP)>;
+        tick = <150>;                                 // 1回送るのに必要な移動量（大きいほど重い）
+        tap-ms = <20>;
+        max_pending_activations = <1>;                // 勢いよく回しても連発しない
+    };
+
+    // J+K ＋ボール左右 → タブ移動
+    zip_tab_keys: zip_tab_keys {
+        compatible = "zmk,input-processor-keybind";
+        #input-processor-cells = <0>;
+        mode = <1>;
+        bindings = <&kp LC(TAB)>, <&kp LC(LS(TAB))>, <&none>, <&none>;  // 右, 左, 下, 上
+        tick = <80>;
+        tap-ms = <20>;
+        max_pending_activations = <2>;
+    };
+
+    // K+L+- ＋ボール上下 → ズーム（Cmd++ / Cmd+-）
+    zip_zoom_keys: zip_zoom_keys {
+        compatible = "zmk,input-processor-keybind";
+        #input-processor-cells = <0>;
+        mode = <1>;
+        bindings = <&none>, <&none>, <&kp LG(MINUS)>, <&kp LG(PLUS)>;   // 右, 左, 下, 上（shortacut レイヤーと同じキー）
+        tick = <100>;
+        tap-ms = <20>;
+        max_pending_activations = <2>;
+    };
+};
 
 
 &default_transform {
@@ -69,13 +114,46 @@
     device = <&trackball_central>;
 
     scroller {
-        layers = <3>;
+        layers = <3 SCROLL_LAYER>;                          // 既存のスクロール設定を K+L でも使う
         input-processors = 
             // <&zip_xy_transform INPUT_TRANSFORM_XY_SWAP>,        //X軸とY軸の入れ替え
             <&zip_xy_transform INPUT_TRANSFORM_X_INVERT>,       //X軸反転
             <&zip_xy_to_scroll_mapper>,                         //スクロールモードに変更
             <&zip_scroll_transform INPUT_TRANSFORM_X_INVERT>,   //スクロールのX軸反転
             <&zip_scroll_scaler 1 5>;                           //スクロール量を1/4倍
+    };
+
+    // ---- ジェスチャー（I+O）----
+    gesture_keys {
+        layers = <GESTURE_LAYER>;
+        input-processors = <&zip_gesture_keys>;
+        process-next;                                   // 次の gesture_stop も通す
+    };
+    gesture_stop {
+        layers = <GESTURE_LAYER>;
+        input-processors = <&zip_xy_scaler 0 1>;        // その間カーソルは動かさない
+    };
+
+    // ---- タブ移動（J+K）----
+    tab_keys {
+        layers = <TAB_LAYER>;
+        input-processors = <&zip_tab_keys>;
+        process-next;
+    };
+    tab_stop {
+        layers = <TAB_LAYER>;
+        input-processors = <&zip_xy_scaler 0 1>;
+    };
+
+    // ---- ズーム（K+L+-）----
+    zoom_keys {
+        layers = <ZOOM_LAYER>;
+        input-processors = <&zip_zoom_keys>;
+        process-next;
+    };
+    zoom_stop {
+        layers = <ZOOM_LAYER>;
+        input-processors = <&zip_xy_scaler 0 1>;
     };
 
 };
